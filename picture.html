@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mary Grace Cag-Ong | Animated Virtual Assistant Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Warm Twilight & Desert Rose Palette */
+            --bg-color: #120e17;
+            --card-bg: rgba(27, 21, 36, 0.75);
+            --card-hover-bg: rgba(38, 30, 50, 0.85);
+            --card-border: rgba(232, 147, 108, 0.22);
+            --primary-accent: #f2a65a; /* Warm Amber */
+            --secondary-accent: #e87a90; /* Soft Rose */
+            --emerald-accent: #8db580; /* Soft Sage Green */
+            --text-main: #fcf8f2;
+            --text-muted: #b8acbf;
+            --nav-bg: rgba(18, 14, 23, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(242, 166, 90, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(232, 122, 144, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(141, 181, 128, 0.08) 0%, transparent 60%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Warm Dynamic Ambient Glows */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .glow-1, .glow-2 {
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.28;
+            animation: pulseFloat 12s infinite alternate ease-in-out;
+        }
+
+        .glow-1 {
+            background: linear-gradient(135deg, #f2a65a, #e87a90);
+            top: -150px;
+            left: -150px;
+        }
+
+        .glow-2 {
+            background: linear-gradient(135deg, #e87a90, #9b51e0);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -6s;
+        }
+
+        @keyframes pulseFloat {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.22; }
+            50% { opacity: 0.35; }
+            100% { transform: translate(80px, 60px) scale(1.15); opacity: 0.22; }
+        }
+
+        /* Navigation & Logo */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 40px;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(18, 14, 23, 0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .animated-logo-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            background-size: 200% 200%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #120e17;
+            box-shadow: 0 0 20px rgba(242, 166, 90, 0.4);
+            animation: gradientShift 4s ease infinite alternate, logoPulse 3s infinite ease-in-out;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(242, 166, 90, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 0 22px rgba(232, 122, 144, 0.5); transform: scale(1.05); }
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-accent);
+            text-shadow: 0 0 8px rgba(242, 166, 90, 0.4);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(141, 181, 128, 0.12);
+            border: 1px solid rgba(141, 181, 128, 0.35);
+            border-radius: 20px;
+            color: var(--emerald-accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(141, 181, 128, 0.15);
+        }
+
+        .hero-tag .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--emerald-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--emerald-accent);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 6s ease infinite alternate;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            color: #120e17;
+            box-shadow: 0 4px 20px rgba(242, 166, 90, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(232, 122, 144, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: var(--card-hover-bg);
+            border-color: var(--primary-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(242, 166, 90, 0.2);
+        }
+
+        /* Enhanced Hero Headshot Frame */
+        .avatar-box {
+            position: relative;
+            width: 270px;
+            height: 270px;
+            margin: 0 auto;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            background-size: 200% 200%;
+            box-shadow: 0 0 45px rgba(242, 166, 90, 0.35);
+            animation: gradientShift 6s ease infinite alternate, avatarFloat 4s ease-in-out infinite alternate;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            border: 3px solid #120e17;
+            transition: transform 0.4s ease;
+        }
+
+        .avatar-box:hover img {
+            transform: scale(1.04);
+        }
+
+        @keyframes avatarFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); }
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header-tag {
+            font-family: monospace;
+            color: var(--primary-accent);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        /* Warm Glassmorphism Card Style & Hover Glows */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(242, 166, 90, 0.12), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 25px rgba(242, 166, 90, 0.25);
+            background: var(--card-hover-bg);
+        }
+
+        .card h3 {
+            color: var(--text-main);
+            font-size: 1.25rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(242, 166, 90, 0.12);
+            color: var(--primary-accent);
+            border: 1px solid rgba(242, 166, 90, 0.3);
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .badge-honors {
+            background: rgba(141, 181, 128, 0.15);
+            color: var(--emerald-accent);
+            border-color: rgba(141, 181, 128, 0.35);
+            box-shadow: 0 0 10px rgba(141, 181, 128, 0.15);
+        }
+
+        /* Checklists */
+        .service-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .service-list li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-list li span {
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* Animated Work Experience 2-Column Layout with Centered Bottom Card */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .experience-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .experience-card.centered-card {
+            grid-column: 1 / -1;
+            max-width: 600px;
+            justify-self: center;
+            width: 100%;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(232, 122, 144, 0.12), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .experience-card:hover::before {
+            left: 100%;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--secondary-accent);
+            box-shadow: 0 0 25px rgba(232, 122, 144, 0.3);
+            background: var(--card-hover-bg);
+        }
+
+        .experience-card .card-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .experience-card .icon-box {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 12px;
+            background: rgba(242, 166, 90, 0.1);
+            border: 1px solid rgba(242, 166, 90, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-accent);
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover .icon-box {
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            color: #120e17;
+            border-color: transparent;
+            transform: rotate(6deg) scale(1.08);
+            box-shadow: 0 0 15px rgba(242, 166, 90, 0.5);
+        }
+
+        .experience-card .period-tag {
+            align-self: flex-start;
+            font-family: monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-accent);
+            background: rgba(242, 166, 90, 0.12);
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(242, 166, 90, 0.25);
+            margin-bottom: 4px;
+        }
+
+        .experience-card h3 {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .experience-card h4 {
+            color: var(--secondary-accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .experience-card li {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .experience-card li span {
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* High-Tech Animated Skill Cards (Toolkit Grid) */
+        .toolkit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 25px;
+        }
+
+        .toolkit-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .toolkit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(242, 166, 90, 0.12), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .toolkit-card:hover::before {
+            left: 100%;
+        }
+
+        .toolkit-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 20px rgba(242, 166, 90, 0.3);
+            background: var(--card-hover-bg);
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 10px;
+            background: rgba(242, 166, 90, 0.1);
+            border: 1px solid rgba(242, 166, 90, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-accent);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .toolkit-card:hover .icon-box {
+            background: var(--primary-accent);
+            color: #120e17;
+            border-color: var(--primary-accent);
+            transform: rotate(6deg) scale(1.08);
+            box-shadow: 0 0 15px rgba(242, 166, 90, 0.5);
+        }
+
+        .toolkit-title {
+            color: #fcf8f2;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.35;
+            letter-spacing: -0.2px;
+        }
+
+        .toolkit-card.featured {
+            border-color: rgba(242, 166, 90, 0.35);
+            box-shadow: 0 0 15px rgba(242, 166, 90, 0.12);
+        }
+
+        .toolkit-card.featured .icon-box {
+            background: var(--primary-accent);
+            color: #120e17;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            text-align: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            padding: 60px 20px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(242, 166, 90, 0.18);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-actions { justify-content: center; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .experience-grid { grid-template-columns: 1fr; }
+            .experience-card.centered-card { grid-column: auto; }
+            .toolkit-grid { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <nav>
+        <a href="#about" class="logo-container">
+            <div class="animated-logo-badge">MG</div>
+            <span class="logo-text">MARY GRACE</span>
+        </a>
+        <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Tools & Skills</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="about">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-tag">
+                    <span class="dot"></span> Available for Remote VA Opportunities
+                </div>
+                <h1 class="hero-title">Mary Grace <span class="gradient-text">Cag-Ong</span></h1>
+                <p class="hero-desc">
+                    Executive Virtual Assistant & Airbnb Property Manager. Combining ~4 years of expert Accounts Payable / Financial Operations experience with end-to-end Airbnb listing management.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Hire Me</a>
+                    <a href="https://linkedin.com/in/cag-ongmarygrace" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
+                </div>
+            </div>
+            <div class="avatar-box">
+                <img src="248ce916-a239-44cc-a071-9e8dad2b2ba7 (2).jpg" alt="My Permanent Picture">
+            </div>
+        </div>
+    </header>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header-tag">// WHAT I OFFER</span>
+                <h2>Virtual Assistant Services</h2>
+                <p>Tailored remote support for business owners, real estate hosts, and finance teams.</p>
+            </div>
+            <div class="grid-2">
+                
+                <div class="card">
+                    <h3>Airbnb & Vacation Rental VA</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">
+                        End-to-end remote staycation property management and guest relations.
+                    </p>
+                    <ul class="service-list">
+                        <li><span>✓</span> Airbnb Guest Messaging & Inquiry Handling</li>
+                        <li><span>✓</span> Dynamic Pricing & Calendar Availability Management</li>
+                        <li><span>✓</span> Check-in / Check-out Logistics Coordination</li>
+                        <li><span>✓</span> Cleaning & Property Maintenance Scheduling</li>
+                        <li><span>✓</span> Review Monitoring & Guest Reputation Support</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Financial & Executive Admin VA</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">
+                        High-precision back-office administrative, invoicing, and reconciliation support.
+                    </p>
+                    <ul class="service-list">
+                        <li><span>✓</span> High-Volume Invoice & Credit Note Processing</li>
+                        <li><span>✓</span> GR/IR Reconciliation & Dispute Resolution</li>
+                        <li><span>✓</span> Vendor Account Communication & Escalations</li>
+                        <li><span>✓</span> Month-End Closing & Data Reporting</li>
+                        <li><span>✓</span> Administrative & Operational Record Keeping</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <div style="background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 24px; padding: 40px; border: 1px solid var(--card-border); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);">
+                <span class="section-header-tag">// CAREER PATH</span>
+                <h2 style="color: #ffffff; font-size: 2.2rem; font-weight: 800; margin-bottom: 8px;">Work Experience</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Proven track record in property management, accounts payable, and back-office ops.</p>
+                
+                <div class="experience-grid">
+                    
+                    <div class="experience-card">
+                        <div class="card-top">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-house-user"></i>
+                            </div>
+                            <div>
+                                <span class="period-tag">Dec 2025 – Present</span>
+                                <h3>Vacation Rental Assistant</h3>
+                                <h4>THE CK8 - Staycation rental</h4>
+                            </div>
+                        </div>
+                        <ul>
+                            <li><span>✓</span> Managed guest inquiries, bookings, and end-to-end guest support on Airbnb.</li>
+                            <li><span>✓</span> Coordinated check-in logistics and scheduled property maintenance/cleaners.</li>
+                            <li><span>✓</span> Maintained accurate calendar availability and updated pricing strategies.</li>
+                            <li><span>✓</span> Operated independently in a remote, self-directed environment.</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="card-top">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <span class="period-tag">Jul 2025 – Sep 2026</span>
+                                <h3>AP Associate SME</h3>
+                                <h4>Genpact Services LLC</h4>
+                            </div>
+                        </div>
+                        <ul>
+                            <li><span>✓</span> Validated high-volume invoice operations and discrepancy resolutions.</li>
+                            <li><span>✓</span> Served as primary escalation point for complex intercompany/vendor issues.</li>
+                            <li><span>✓</span> Led process optimization projects to enhance team accuracy and speed.</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-card centered-card">
+                        <div class="card-top">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-file-invoice-dollar"></i>
+                            </div>
+                            <div>
+                                <span class="period-tag">Oct 2022 – Jul 2025</span>
+                                <h3>AP Analyst (Germany Ops)</h3>
+                                <h4>Mercedes-Benz Group Services</h4>
+                            </div>
+                        </div>
+                        <ul>
+                            <li><span>✓</span> Verified external/affiliate supplier invoices and credit notes.</li>
+                            <li><span>✓</span> Prepared GR/IR reconciliation reports and investigated discrepancies.</li>
+                            <li><span>✓</span> Participated in operational calls for timely resolution of transactions.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            
+            <div style="background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 24px; padding: 40px; border: 1px solid var(--card-border); margin-bottom: 30px; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);">
+                <span class="section-header-tag">// MY TOOLKIT</span>
+                <h2 style="color: #ffffff; font-size: 2.2rem; font-weight: 800; margin-bottom: 8px;">Skills & strengths I bring.</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">A blend of soft skills, technical know-how, and administrative superpowers.</p>
+
+                <div class="toolkit-grid">
+                    
+                    <div class="toolkit-card featured">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <span class="toolkit-title">Keen Attention to Details</span>
+                    </div>
+
+                    <div class="toolkit-card featured">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <span class="toolkit-title">Guest Communication & Support</span>
+                    </div>
+
+                    <div class="toolkit-card featured">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span class="toolkit-title">Calendar & Pricing Optimization</span>
+                    </div>
+
+                    <div class="toolkit-card featured">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-house-user"></i>
+                        </div>
+                        <span class="toolkit-title">Airbnb Platform Management</span>
+                    </div>
+
+                    <div class="toolkit-card featured">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <span class="toolkit-title">Accounts Payable & Reconciliation</span>
+                    </div>
+
+                    <div class="toolkit-card featured">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <span class="toolkit-title">SAP ERP / Business One</span>
+                    </div>
+
+                    <div class="toolkit-card featured">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <span class="toolkit-title">Microsoft Excel & Reporting</span>
+                    </div>
+
+                    <div class="toolkit-card featured">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <span class="toolkit-title">Strong Problem Solving</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Education & Credentials</h3>
+                <div style="margin-top: 15px;">
+                    <div style="margin-bottom: 20px;">
+                        <span class="badge badge-honors">MAGNA CUM LAUDE</span>
+                        <h4 style="margin-top: 8px; color: var(--text-main);">BS in Management Accounting</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">University of San Jose - Recoletos (2018–2022)</p>
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 15px 0;">
+                    <div>
+                        <h4 style="font-size: 0.95rem; color: var(--text-main);">Certified Bookkeeper (2022)</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Institute of Certified Bookkeepers, UK (Member: 469804)</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="achievements">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header-tag">// RECOGNITIONS</span>
+                <h2>Awards & Honors</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <span class="badge">Mercedes-Benz Group Services</span>
+                    <h3 style="margin-top: 10px;">Quarterly ESPP Awardee</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">
+                        Consistently recognized under the Expanded Star Performer Program from Q4 2022 through Q2 2025.
+                    </p>
+                </div>
+                <div class="card">
+                    <span class="badge">Genpact LLC</span>
+                    <h3 style="margin-top: 10px;">Genpact Appreciation Awardee</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">
+                        Awarded in December 2025 for outstanding operational contributions and team support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <span class="section-header-tag">// GET IN TOUCH</span>
+                <h2 style="font-size: 2.2rem; font-weight: 800;">Ready to support your business!</h2>
+                <p style="color: var(--text-muted); max-width: 500px; margin: 10px auto 0;">
+                    Based in Liloan, Cebu, Philippines. Available for remote full-time, part-time, or freelance VA roles.
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:cagongmarygrace.67@gmail.com" class="btn btn-primary">cagongmarygrace.67@gmail.com</a>
+                    <a href="tel:+639558517371" class="btn btn-secondary">+63 955 851 7371</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
